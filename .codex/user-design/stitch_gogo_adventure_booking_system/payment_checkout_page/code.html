@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoGo - Secure Payment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#ab3500",
+                      "surface-variant": "#e1e3e4",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#004d63",
+                      "primary-fixed": "#ffdbd0",
+                      "on-primary-fixed-variant": "#832600",
+                      "on-primary-fixed": "#390c00",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#5f1900",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#001f29",
+                      "surface-container-high": "#e7e8e9",
+                      "secondary": "#27657c",
+                      "surface-bright": "#f8f9fa",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d9dadb",
+                      "error-container": "#ffdad6",
+                      "inverse-primary": "#ffb59d",
+                      "secondary-container": "#a8e2fd",
+                      "on-tertiary-fixed-variant": "#005046",
+                      "secondary-fixed-dim": "#95cfe9",
+                      "on-error-container": "#93000a",
+                      "outline": "#8d7168",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#28667d",
+                      "surface-tint": "#ab3500",
+                      "tertiary-container": "#34ab98",
+                      "on-tertiary-fixed": "#00201b",
+                      "tertiary-fixed": "#87f6e0",
+                      "secondary-fixed": "#bce9ff",
+                      "background": "#f8f9fa",
+                      "primary-fixed-dim": "#ffb59d",
+                      "on-surface-variant": "#594139",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#e1bfb5",
+                      "primary-container": "#ff6b35",
+                      "surface-container": "#edeeef",
+                      "surface": "#f8f9fa",
+                      "on-background": "#191c1d",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary-fixed-dim": "#6ad9c4",
+                      "on-surface": "#191c1d",
+                      "inverse-surface": "#2e3132",
+                      "on-tertiary-container": "#003931",
+                      "tertiary": "#006b5d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "48px",
+                      "base": "8px",
+                      "md": "24px",
+                      "xl": "80px",
+                      "container-max": "1280px",
+                      "sm": "12px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Montserrat"],
+                      "label-md": ["Inter"],
+                      "display-lg-mobile": ["Montserrat"],
+                      "headline-md": ["Montserrat"],
+                      "display-lg": ["Montserrat"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md lg:px-xl h-20 bg-surface dark:bg-surface-container-high shadow-md dark:shadow-none">
+<div class="flex items-center gap-base">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">GoGo</span>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Discover</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Experiences</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">About</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="font-label-md text-label-md px-md py-sm text-primary dark:text-inverse-primary hover:bg-surface-container-high rounded-full transition-colors">Host an Activity</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="User avatar" data-alt="A high-quality, professional headshot of a young adventurer in outdoor gear, smiling warmly. The lighting is natural and bright, captured during the golden hour in a scenic mountain location. The background is softly blurred to emphasize the subject's friendly and invigorating personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyyp2mRXuI9_R1B7xWfDSMty7F7bRCW6JKXvl9nsYKM1txz6FOo7oZ8mj3jRaHHFQvDu0du93vGh6NTzmjb7DD53gnYGnnmkMwPAUKBxc0s6cNi86eGdCW87HP1l6HbtK5gKimSllYglCplT5rb6lWJ-2Qwm0qjPnUKO43EuCThz0fofGi71rjNHQcdFkqJF2-CN8kqGSaG_8FPjlvuyNG8gHThAUGe5aSSVArYyLsDrKXgC3sPe2C5KLnUJBqw30pIWazs2ZCqjg"/>
+</div>
+</div>
+</header>
+<main class="pt-xl pb-xl px-4 md:px-lg max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg mt-10">
+<!-- Left: Checkout Flow -->
+<div class="lg:col-span-8 space-y-md">
+<div class="flex items-center gap-xs mb-md">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Secure Checkout</h1>
+</div>
+<!-- Payment Method Selection -->
+<section class="space-y-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">lock</span>
+                    Payment Method
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-sm">
+<!-- Card Option -->
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="payment_method" type="radio" value="card"/>
+<div class="p-md rounded-xl border border-outline-variant bg-surface group-hover:border-primary peer-checked:border-primary peer-checked:bg-primary-fixed transition-all">
+<span class="material-symbols-outlined text-primary mb-sm">credit_card</span>
+<div class="font-label-md text-label-md text-on-surface">Credit / Debit</div>
+</div>
+</label>
+<!-- PayPal Option -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="payment_method" type="radio" value="paypal"/>
+<div class="p-md rounded-xl border border-outline-variant bg-surface group-hover:border-primary peer-checked:border-primary peer-checked:bg-primary-fixed transition-all">
+<span class="material-symbols-outlined text-secondary mb-sm">payments</span>
+<div class="font-label-md text-label-md text-on-surface">PayPal</div>
+</div>
+</label>
+<!-- GoGo Credits -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="payment_method" type="radio" value="credits"/>
+<div class="p-md rounded-xl border border-outline-variant bg-surface group-hover:border-primary peer-checked:border-primary peer-checked:bg-primary-fixed transition-all">
+<span class="material-symbols-outlined text-tertiary mb-sm">account_balance_wallet</span>
+<div class="font-label-md text-label-md text-on-surface">GoGo Credits</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Card Details Form (Dynamic Visibility) -->
+<section class="p-md bg-surface border border-outline-variant rounded-xl space-y-md shadow-sm" id="card-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Cardholder Name</label>
+<input class="w-full px-md py-base bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-all" placeholder="Alex Adventure" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Card Number</label>
+<div class="relative">
+<input class="w-full pl-md pr-xl py-base bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-all" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="absolute right-md top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">payment</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Expiry Date</label>
+<input class="w-full px-md py-base bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-all" placeholder="MM/YY" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">CVV</label>
+<input class="w-full px-md py-base bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-all" placeholder="123" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm mt-sm">
+<input class="w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary-container" id="save-card" type="checkbox"/>
+<label class="font-body-md text-body-md text-on-surface-variant" for="save-card">Save card for future adventures</label>
+</div>
+</section>
+<!-- Security Trust -->
+<div class="flex flex-wrap items-center gap-md p-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface-variant">256-bit SSL Encryption</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-md text-label-md text-on-surface-variant">PCI DSS Compliant</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Fraud Protection</span>
+</div>
+</div>
+</div>
+<!-- Right: Summary Sidebar -->
+<aside class="lg:col-span-4 space-y-md">
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm sticky top-24">
+<div class="h-32 bg-cover bg-center" data-alt="A breathtaking panoramic view of the French Alps at dawn, with crisp white snow dusting rugged peaks and a soft orange glow on the horizon. The image evokes a sense of expert-led mountain adventure and invigorating fresh air, aligning with a premium outdoor experience brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9KYjLSmzm8jNyE3JEHbVbReaSq9n1MGrh1J4ayBeP63MyNpclKK17jwNCfxvJZ1lIetiPmStimEZJ4TXVbOauYKjoxfnIvAZ9XR-7PGlji6jLbLgOgUTLucNvpOuXHbpcnywuMlKo4mJ3af374eIRsfNF6y7kw5gLriEufNmllluB-Rhh3BklbPqc3vPM8c0gnLns7h9pIko3WkxqZcTFtZ494mMdqiTaizR-l5lqzKxXSmMX3dFxvZNo9Oayl2EiSG0EIUH6N6M')"></div>
+<div class="p-md space-y-sm">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Alpine Summit Hike</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                                Oct 24, 2024
+                            </p>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-md text-label-md">2 Guests</span>
+</div>
+<div class="pt-sm border-t border-outline-variant space-y-base">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Activity Fee</span>
+<span>$450.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Service Charge</span>
+<span>$12.50</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Insurance</span>
+<span>$5.00</span>
+</div>
+</div>
+<div class="pt-sm border-t-2 border-dashed border-outline-variant">
+<div class="flex justify-between items-end mb-md">
+<span class="font-headline-md text-headline-md text-on-surface">Total Amount</span>
+<span class="font-display-lg text-display-lg text-primary">$467.50</span>
+</div>
+<button class="w-full bg-primary hover:bg-primary-container text-white py-md rounded-xl font-headline-md text-headline-md transition-all active:scale-[0.98] shadow-lg flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">payments</span>
+                            Pay Now
+                        </button>
+</div>
+<p class="text-center font-label-md text-label-md text-on-surface-variant italic">
+                        Free cancellation until 48 hours before the event.
+                    </p>
+</div>
+</div>
+<!-- Help/Support -->
+<div class="p-md bg-secondary-container rounded-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">support_agent</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-secondary-container">Need help booking?</div>
+<a class="font-body-md text-body-md text-on-secondary-container underline" href="#">Chat with an Expert</a>
+</div>
+</div>
+</aside>
+</main>
+<footer class="w-full py-xl px-md lg:px-xl flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-highest dark:bg-inverse-surface mt-xl">
+<div class="flex flex-col items-center md:items-start gap-sm">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">GoGo</span>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">© 2024 GoGo Adventures. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Contact Us</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Sitemap</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for payment method switching
+        const radioButtons = document.querySelectorAll('input[name="payment_method"]');
+        const cardForm = document.getElementById('card-form');
+
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === 'card') {
+                    cardForm.style.opacity = '1';
+                    cardForm.style.pointerEvents = 'auto';
+                    cardForm.style.transform = 'translateY(0)';
+                } else {
+                    cardForm.style.opacity = '0.5';
+                    cardForm.style.pointerEvents = 'none';
+                    cardForm.style.transform = 'translateY(10px)';
+                }
+            });
+        });
+
+        // Add a slight hover effect to the Pay Now button
+        const payBtn = document.querySelector('button.bg-primary');
+        payBtn.addEventListener('mouseenter', () => {
+            payBtn.style.transform = 'translateY(-2px)';
+        });
+        payBtn.addEventListener('mouseleave', () => {
+            payBtn.style.transform = 'translateY(0)';
+        });
+    </script>
+</body></html>

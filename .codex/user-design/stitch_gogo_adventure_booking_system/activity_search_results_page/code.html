@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoGo - Mountain Biking in Utah</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#ab3500",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004d63",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-fixed-variant": "#832600",
+                        "on-primary-fixed": "#390c00",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#5f1900",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001f29",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary": "#27657c",
+                        "surface-bright": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadb",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#ffb59d",
+                        "secondary-container": "#a8e2fd",
+                        "on-tertiary-fixed-variant": "#005046",
+                        "secondary-fixed-dim": "#95cfe9",
+                        "on-error-container": "#93000a",
+                        "outline": "#8d7168",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#28667d",
+                        "surface-tint": "#ab3500",
+                        "tertiary-container": "#34ab98",
+                        "on-tertiary-fixed": "#00201b",
+                        "tertiary-fixed": "#87f6e0",
+                        "secondary-fixed": "#bce9ff",
+                        "background": "#f8f9fa",
+                        "primary-fixed-dim": "#ffb59d",
+                        "on-surface-variant": "#594139",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#e1bfb5",
+                        "primary-container": "#ff6b35",
+                        "surface-container": "#edeeef",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary-fixed-dim": "#6ad9c4",
+                        "on-surface": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-container": "#003931",
+                        "tertiary": "#006b5d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "48px",
+                        "base": "8px",
+                        "md": "24px",
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "sm": "12px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e1e3e4; border-radius: 10px; }
+        .glass-effect { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md lg:px-xl h-20 bg-surface dark:bg-surface-container-high shadow-md dark:shadow-none">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">GoGo</span>
+<nav class="hidden md:flex gap-md ml-lg">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary font-label-md text-label-md py-2" href="#">Discover</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md py-2" href="#">Experiences</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md py-2" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-base">
+<button class="hidden lg:block font-label-md text-label-md text-on-surface hover:text-primary transition-all px-md py-base">Host an Activity</button>
+<button class="bg-primary text-on-primary font-headline-md text-label-md font-bold px-md py-base rounded-lg transition-all active:scale-95 duration-100">Sign In</button>
+</div>
+</header>
+<main class="pt-20 min-h-screen flex">
+<!-- Filter Sidebar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-80px)] w-72 fixed left-0 top-20 border-r border-outline-variant bg-surface-container-low p-md custom-scrollbar overflow-y-auto">
+<div class="mb-lg">
+<h3 class="font-headline-md text-headline-md mb-md">Filters</h3>
+<!-- Price Range -->
+<div class="mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant mb-base block">Price Range</span>
+<div class="flex items-center gap-base">
+<input class="w-full bg-surface border border-outline-variant rounded-lg p-2 font-body-md" placeholder="$0" type="text"/>
+<span class="text-on-surface-variant">-</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg p-2 font-body-md" placeholder="$500" type="text"/>
+</div>
+</div>
+<!-- Difficulty -->
+<div class="mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant mb-base block">Difficulty Level</span>
+<div class="space-y-2">
+<label class="flex items-center gap-base cursor-pointer group">
+<input class="rounded text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<span class="font-body-md group-hover:text-primary transition-colors">Beginner</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<span class="font-body-md group-hover:text-primary transition-colors">Intermediate</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer group">
+<input class="rounded text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<span class="font-body-md group-hover:text-primary transition-colors">Expert</span>
+</label>
+</div>
+</div>
+<!-- Duration -->
+<div class="mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant mb-base block">Duration</span>
+<select class="w-full bg-surface border border-outline-variant rounded-lg p-2 font-body-md">
+<option>Any duration</option>
+<option>Half day</option>
+<option>Full day</option>
+<option>Multi-day</option>
+</select>
+</div>
+<!-- Rating -->
+<div class="mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant mb-base block">Minimum Rating</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="star">star</span>
+</div>
+</div>
+</div>
+<button class="w-full border border-primary text-primary font-bold py-base rounded-lg hover:bg-primary-fixed transition-all mb-lg">Reset All</button>
+</aside>
+<!-- Search Content Area -->
+<div class="flex-1 md:ml-72 p-md lg:p-lg">
+<!-- Search Summary -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-lg gap-md">
+<div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-xs">Mountain Biking in Utah</h1>
+<p class="text-on-surface-variant font-body-md">Showing 12 adventurous results found in Moab &amp; Salt Lake City</p>
+</div>
+<div class="flex items-center gap-md w-full md:w-auto">
+<span class="font-label-md text-label-md whitespace-nowrap hidden sm:block">Sort by:</span>
+<select class="bg-surface-container-high border-none rounded-full px-md py-base font-label-md text-label-md focus:ring-2 focus:ring-primary w-full md:w-48" id="sortSelect">
+<option>Popularity</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Highest Rated</option>
+</select>
+</div>
+</div>
+<!-- Bento Grid of Results -->
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-md lg:gap-lg" id="resultsContainer">
+<!-- Result Card 1 (Large Featured) -->
+<div class="lg:col-span-2 group relative overflow-hidden rounded-xl bg-surface border border-outline-variant shadow-sm hover:shadow-lg transition-all duration-300">
+<div class="aspect-[16/7] overflow-hidden relative">
+<img alt="Moab Ridge Riding" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A cinematic POV shot of a mountain biker navigating a narrow sandstone ridge in Moab, Utah, during the golden hour. The landscape is bathed in warm, orange sunlight, casting long, dramatic shadows across the canyon. The rider is wearing professional gear, and the scene captures the intense, invigorating spirit of an expert-level adventure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRNeifxC7pJjLDRCpHWMb7XUNHeEiZCbMDikMJK0J2GSSxvqr5gxHclLouHXiLDBQMTkGq6Xv9_5lbVPb_Ss0PvfLJ9KArUYkLZSejuFBMomsxtLWtUafhZLhNKK05p5Zk3FtCzhQplKsk5vYcUE0tCpHlPMhPu8iutMb8FcGI_YeWAMMfiniA4nzvif8jKqoMXWeN3nX3sbbDFOptFHNwfU3ugaIN0HbTMK_lfVCz6MJDF506ftdTIvrJfN92uWW-61YEB4wVV4w"/>
+<div class="absolute top-4 left-4 flex gap-xs">
+<span class="bg-inverse-surface/80 text-on-secondary px-3 py-1 rounded-full font-label-md text-label-md backdrop-blur-sm">Expert</span>
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-md text-label-md">Most Popular</span>
+</div>
+</div>
+<div class="p-md flex flex-col md:flex-row justify-between gap-md">
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md mb-xs">The Whole Enchilada Epic Ride</h2>
+<div class="flex items-center gap-xs text-on-surface-variant mb-base">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+<span class="font-label-md text-label-md">Moab, Utah</span>
+<span class="mx-2 text-outline-variant">|</span>
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">6-8 Hours</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2">Experience Utah's most legendary trail. A world-class shuttle-assisted ride from high alpine peaks to the Colorado River.</p>
+</div>
+<div class="flex flex-col items-end justify-between min-w-[120px]">
+<div class="text-right">
+<span class="text-primary font-bold text-headline-md">$185</span>
+<span class="text-on-surface-variant text-label-md block">per person</span>
+</div>
+<button class="bg-primary text-on-primary px-md py-base rounded-lg font-bold w-full transition-all hover:bg-on-primary-fixed-variant">View Epic</button>
+</div>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="group overflow-hidden rounded-xl bg-surface border border-outline-variant shadow-sm hover:shadow-lg transition-all duration-300">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Park City Forest Trail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant outdoor shot of a family mountain biking through a lush, green forest in Park City, Utah. The sun filters through the pine trees, creating a peaceful and expert-guided atmosphere. The trails are smooth and accessible, perfect for beginners and intermediate riders, with the cool mountain air almost tangible through the crisp, clear imagery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv2U6BGpy6TjWm9W7zrcc6JDXWAaaCfmskM3BsJCMekCNz761Gvd5_XS8UVEJMA8LZu1VDvQZup0xqLvmR8RMnz2w8PO0Q3OT5VGxmyZWwuL3v3SduBZbu7-3x9cI9UwefWocPDZxTd4LqlW9yN29qQwGGQmyQalwmnHXV7NgYzaiwvxHrGQrbljFeoDyyKJuXi0DW1u9KCzm8WfyYoEJNjg7yStIdoB0ygu25lfXqL_KYiPU39s8ME8A5RYbPe4eU1fjxRnUxKEI"/>
+<span class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-md text-label-md shadow-md">$89</span>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md leading-tight">Park City Forest Loop</h3>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-label-md">4.9</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md line-clamp-2">A refreshing ride through the aspens and pines of Wasatch. Perfect for families.</p>
+<div class="flex gap-xs flex-wrap mb-md">
+<span class="bg-surface-container-high px-2 py-1 rounded text-label-md text-on-surface-variant">Intermediate</span>
+<span class="bg-surface-container-high px-2 py-1 rounded text-label-md text-on-surface-variant">Half-Day</span>
+</div>
+<button class="w-full border border-secondary text-secondary font-bold py-base rounded-lg hover:bg-secondary-container transition-all">Details</button>
+</div>
+</div>
+<!-- Result Card 3 -->
+<div class="group overflow-hidden rounded-xl bg-surface border border-outline-variant shadow-sm hover:shadow-lg transition-all duration-300">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Slickrock Moab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An immersive, close-up POV shot of a mountain bike's handlebars and front wheel moving quickly over red slickrock in Utah. The background shows a vast desert canyon under a clear, bright blue sky. The lighting is crisp and midday, emphasizing the textures of the rock and the technical robustness of the biking experience. The vibe is adventurous and invigorating." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWQTyxFniEFTdIyCzEOCC7U2c35CGo9kMeeT7YgHAKEunGTNEDihgwy1LCgjEVIiSarJn0mJvt8VDhpe90xRWOMPmTneeJsSu0s0jKFNWCScl1mwJZYxFgR1AUVTdSf5d1Tg-wj4nKo6ezPZD56mRUjoIZDgWzf1StGvNNh8EpvrCP5-EjFKJpGQhKGSnTPaJfq-KkbDR0zL_oMbY_MKIOi38TPE8RRGVOYEPo6YeXhfUYTvTn0tKoWcXEaMnt1DHZZZnf6Uhhykw"/>
+<span class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-md text-label-md shadow-md">$115</span>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md leading-tight">Slickrock Adventure</h3>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-label-md">5.0</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md line-clamp-2">Ride the iconic white lines on the ancient red sandstone. A truly unique lunar-like experience.</p>
+<div class="flex gap-xs mb-md">
+<span class="bg-surface-container-high px-2 py-1 rounded text-label-md text-on-surface-variant">Advanced</span>
+</div>
+<button class="w-full border border-secondary text-secondary font-bold py-base rounded-lg hover:bg-secondary-container transition-all">Details</button>
+</div>
+</div>
+<!-- Result Card 4 -->
+<div class="group overflow-hidden rounded-xl bg-surface border border-outline-variant shadow-sm hover:shadow-lg transition-all duration-300">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Gooseberry Mesa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide-angle landscape shot of a mountain bike trail winding through colorful red rock formations in Gooseberry Mesa, Utah. The early morning light creates a soft, ethereal glow over the high desert landscape. The trails are clearly defined, inviting the viewer into a curated and premium adventure experience. The color palette is dominated by rich earths and brilliant blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIn56QfOK9CO6OWS-weMx25maz1AQPLJABbIxHa_9FveycGf2WX2z6zvls-VB7gAx8cijHnwRz2H_Z7AaYZ-RMgyG8jeuIzh2k6yWtk_jSga_ztngkc4OQGz4Xb08kUZfnSKXRIfuLpUEJ_haFGxEFHBrnntnbyirhlXYiSgmJxu9viPc4GUU0o4XAgKSbJot9Ys8p7kjYy7HQtdp08Bcj9zTMcjw8x2UAdgYhIEXtREGvLo2ekYwfJlCG-hcItKNkSTPGfwhQ-S4"/>
+<span class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-md text-label-md shadow-md">$140</span>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md leading-tight">Gooseberry Mesa Tour</h3>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-label-md">4.8</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md line-clamp-2">Technical singletrack with breathtaking views of Zion National Park. Expert guided.</p>
+<button class="w-full border border-secondary text-secondary font-bold py-base rounded-lg hover:bg-secondary-container transition-all">Details</button>
+</div>
+</div>
+<!-- Empty State Hidden by default -->
+<div class="hidden col-span-full py-xl flex flex-col items-center justify-center text-center" id="emptyState">
+<div class="bg-surface-container-high rounded-full p-lg mb-md">
+<span class="material-symbols-outlined text-6xl text-outline" data-icon="search_off">search_off</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-base">No Trails Found</h2>
+<p class="text-on-surface-variant font-body-lg max-w-md mx-auto">We couldn't find any 'Mountain Biking' matches in Utah with your current filters. Try adjusting your price range or difficulty level.</p>
+<button class="mt-lg bg-primary text-on-primary px-lg py-base rounded-lg font-bold hover:scale-105 transition-all" onclick="resetFilters()">Clear Filters</button>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex justify-center items-center gap-base">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-high">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-high">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-md lg:px-xl flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-highest dark:bg-inverse-surface mt-xl">
+<div class="flex flex-col gap-base text-center md:text-left">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">GoGo</span>
+<p class="text-on-surface-variant font-body-md">© 2024 GoGo Adventures. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-label-md text-label-md opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-label-md text-label-md opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-label-md text-label-md opacity-80 hover:opacity-100" href="#">Contact Us</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-label-md text-label-md opacity-80 hover:opacity-100" href="#">Sitemap</a>
+</div>
+</footer>
+<!-- Floating Action Button for Mobile Filter Trigger -->
+<button class="md:hidden fixed bottom-6 right-6 bg-primary text-on-primary p-4 rounded-full shadow-lg z-50 flex items-center gap-2 font-bold transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<span>Filter</span>
+</button>
+<script>
+        // Micro-interaction: Filter toggle simulation
+        const sortSelect = document.getElementById('sortSelect');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const emptyState = document.getElementById('emptyState');
+
+        sortSelect.addEventListener('change', (e) => {
+            // Atmospheric effect: Pulse the cards when sorting
+            const cards = resultsContainer.querySelectorAll('.group');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0.5';
+                    card.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 200);
+                }, index * 50);
+            });
+        });
+
+        function resetFilters() {
+            // Reset simulation
+            window.location.reload();
+        }
+
+        // Search highlight animation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const h1 = document.querySelector('h1');
+            h1.style.opacity = '0';
+            h1.style.transform = 'translateX(-20px)';
+            setTimeout(() => {
+                h1.style.transition = 'all 0.6s ease-out';
+                h1.style.opacity = '1';
+                h1.style.transform = 'translateX(0)';
+            }, 100);
+        });
+    </script>
+</body></html>

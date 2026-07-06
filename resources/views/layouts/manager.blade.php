@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Manager') - GoGo Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#ab3500;--orange:#ff6b35;--secondary:#27657c;--bg:#f7fafc;--panel:#fff;--line:#e1bfb5;--ink:#181c1e;--muted:#585e6c;--red:#e53e3e;--green:#38a169}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Montserrat,Arial,sans-serif;color:var(--ink)}a{text-decoration:none;color:inherit}.material-symbols-outlined{vertical-align:middle}.hub{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{position:sticky;top:0;height:100vh;background:white;border-right:1px solid var(--line);display:flex;flex-direction:column}.side h1{color:var(--primary);margin:0;font-size:28px}.side-head{padding:30px}.side-head p{margin:4px 0;color:var(--muted);font-weight:700;letter-spacing:.04em}.nav{display:grid}.nav a{display:flex;gap:14px;align-items:center;padding:18px 28px;color:var(--muted);font-weight:800}.nav a.active,.nav a:hover{background:#edf0f3;border-left:3px solid var(--primary);color:var(--primary)}.side-actions{display:grid;gap:12px;margin-top:auto;padding:24px}.main{min-width:0}.top{height:80px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;padding:0 40px}.content{padding:44px 40px}.page-title{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:30px}.page-title h1{font-size:42px;margin:0}.page-title p{color:var(--muted);font-size:17px;margin-top:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:4px;background:var(--primary);color:white;font-weight:800;cursor:pointer}.btn.secondary{background:white;color:var(--primary);border:1px solid var(--line)}.btn.danger{background:white;color:var(--red);border:1px solid var(--line)}.management-search{display:flex;align-items:center;gap:12px;margin:-10px 0 26px;padding:14px;border:1px solid var(--line);border-radius:8px;background:white}.management-search label{display:flex;align-items:center;gap:12px;flex:1;min-width:240px;color:var(--primary)}.management-search input{border:0;background:transparent;outline:0;width:100%;padding:8px 0;font:inherit}.grid{display:grid;gap:24px}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.two{grid-template-columns:2fr 1fr}.card{background:white;border:1px solid var(--line);border-radius:8px}.pad{padding:24px}.stat{padding:28px;min-height:150px}.stat .icon{width:48px;height:48px;border-radius:4px;background:#ffece5;color:var(--primary);display:grid;place-items:center}.stat small{display:block;text-transform:uppercase;color:var(--muted);font-weight:800;letter-spacing:.06em;margin-top:18px}.stat strong{display:block;font-size:30px;margin-top:6px}.bar{height:10px;background:#e9edf0;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:var(--primary);border-radius:999px}.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:4px;background:#dde2f3;color:#414754;font-size:11px;text-transform:uppercase;font-weight:800}.badge.ok{background:#e6fff5;color:#276749}.badge.warn{background:#fff4df;color:#975a16}.badge.red{background:#fed7d7;color:#c53030}.activity-chart{display:grid;gap:18px;margin-top:24px}.chart-row{display:grid;grid-template-columns:130px 1fr 52px;gap:16px;align-items:center}.chart-label{display:flex;align-items:center;gap:10px;font-weight:800;text-transform:capitalize}.chart-dot{width:12px;height:12px;border-radius:999px;background:var(--secondary)}.chart-dot.confirmed{background:var(--green)}.chart-dot.pending{background:var(--primary)}.chart-dot.completed{background:var(--secondary)}.chart-dot.cancelled{background:var(--red)}.chart-track{height:34px;border-radius:8px;background:#f0f3f5;overflow:hidden}.chart-fill{display:block;min-width:8px;height:100%;border-radius:8px;background:var(--secondary)}.chart-fill.confirmed{background:var(--green)}.chart-fill.pending{background:var(--primary)}.chart-fill.completed{background:var(--secondary)}.chart-fill.cancelled{background:var(--red)}.chart-value{font-size:24px;font-weight:900;color:var(--ink);text-align:right}.chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.chart-summary div{border:1px solid #edf0f2;border-radius:8px;padding:14px}.chart-summary small{display:block;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}.chart-summary strong{display:block;margin-top:6px;font-size:26px}table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--line)}th,td{padding:14px;border-bottom:1px solid #edf0f2;text-align:left;vertical-align:top}th{text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-size:12px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:inherit;background:white}textarea{min-height:110px}.form{display:grid;gap:16px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.notice,.errors{margin:14px 40px 0;padding:12px 16px;border-radius:6px}.notice{background:#e6fff5;color:#276749}.errors{background:#fff5f5;color:#c53030}@media(max-width:1100px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.hub{display:block}.side{position:static;height:auto}.top{height:auto;padding:18px;display:grid;gap:12px}.content{padding:26px 18px}.page-title{display:block}.management-search{display:grid;margin-top:0}.management-search label{min-width:0}.grid.four,.grid.three,.grid.two,.chart-summary{grid-template-columns:1fr}.chart-row{grid-template-columns:1fr}.chart-value{text-align:left}.side-actions{margin-top:0}}
+    </style>
+</head>
+<body>
+<div class="hub">
+    <aside class="side">
+        <div class="side-head"><h1>GoGo Hub</h1><p>Operations Manager</p></div>
+        <nav class="nav">
+            <a class="{{ request()->routeIs('manager.dashboard') ? 'active' : '' }}" href="{{ route('manager.dashboard') }}"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+            <a class="{{ request()->routeIs('manager.activities') ? 'active' : '' }}" href="{{ route('manager.activities') }}"><span class="material-symbols-outlined">explore</span>Activity Management</a>
+            <a class="{{ request()->routeIs('manager.bookings') ? 'active' : '' }}" href="{{ route('manager.bookings') }}"><span class="material-symbols-outlined">event_note</span>Bookings</a>
+            <a class="{{ request()->routeIs('manager.reports') ? 'active' : '' }}" href="{{ route('manager.reports') }}"><span class="material-symbols-outlined">bar_chart</span>Reports</a>
+        </nav>
+        <div class="side-actions">
+            <a class="btn" style="width:100%" href="{{ route('manager.activities') }}"><span class="material-symbols-outlined">add</span>New Activity</a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="btn danger" style="width:100%" type="submit"><span class="material-symbols-outlined">logout</span>Logout</button>
+            </form>
+        </div>
+    </aside>
+    <main class="main">
+        <header class="top">
+            <div class="toolbar"><span class="material-symbols-outlined">notifications</span><span class="material-symbols-outlined">help_outline</span><strong>{{ auth()->user()->name ?? 'Manager' }}</strong></div>
+        </header>
+        @if(session('status')) <div class="notice">{{ session('status') }}</div> @endif
+        @if($errors->any()) <div class="errors">@foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div> @endif
+        <section class="content">@yield('content')</section>
+    </main>
+</div>
+</body>
+</html>

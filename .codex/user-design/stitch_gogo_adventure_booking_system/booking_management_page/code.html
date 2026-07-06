@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoGo - Manage Booking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#ab3500",
+                      "surface-variant": "#e1e3e4",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#004d63",
+                      "primary-fixed": "#ffdbd0",
+                      "on-primary-fixed-variant": "#832600",
+                      "on-primary-fixed": "#390c00",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#5f1900",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#001f29",
+                      "surface-container-high": "#e7e8e9",
+                      "secondary": "#27657c",
+                      "surface-bright": "#f8f9fa",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d9dadb",
+                      "error-container": "#ffdad6",
+                      "inverse-primary": "#ffb59d",
+                      "secondary-container": "#a8e2fd",
+                      "on-tertiary-fixed-variant": "#005046",
+                      "secondary-fixed-dim": "#95cfe9",
+                      "on-error-container": "#93000a",
+                      "outline": "#8d7168",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#28667d",
+                      "surface-tint": "#ab3500",
+                      "tertiary-container": "#34ab98",
+                      "on-tertiary-fixed": "#00201b",
+                      "tertiary-fixed": "#87f6e0",
+                      "secondary-fixed": "#bce9ff",
+                      "background": "#f8f9fa",
+                      "primary-fixed-dim": "#ffb59d",
+                      "on-surface-variant": "#594139",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#e1bfb5",
+                      "primary-container": "#ff6b35",
+                      "surface-container": "#edeeef",
+                      "surface": "#f8f9fa",
+                      "on-background": "#191c1d",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary-fixed-dim": "#6ad9c4",
+                      "on-surface": "#191c1d",
+                      "inverse-surface": "#2e3132",
+                      "on-tertiary-container": "#003931",
+                      "tertiary": "#006b5d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "48px",
+                      "base": "8px",
+                      "md": "24px",
+                      "xl": "80px",
+                      "container-max": "1280px",
+                      "sm": "12px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Montserrat"],
+                      "label-md": ["Inter"],
+                      "display-lg-mobile": ["Montserrat"],
+                      "headline-md": ["Montserrat"],
+                      "display-lg": ["Montserrat"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md lg:px-xl h-20 bg-surface dark:bg-surface-container-high shadow-md dark:shadow-none">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">GoGo</span>
+<nav class="hidden md:flex gap-md items-center">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Discover</a>
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary font-label-md text-label-md" href="#">Experiences</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-base">
+<button class="hidden lg:block text-on-surface-variant font-label-md text-label-md px-sm py-base hover:text-primary transition-colors">Host an Activity</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A professional and clean studio portrait of a young explorer with a friendly smile. The lighting is soft and natural, emphasizing a bright and inviting atmosphere. The background is a simple, muted grey to maintain focus on the subject. This high-quality profile image uses a vibrant, high-energy aesthetic consistent with a premium adventure booking platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBabIGyYqadRe6cKeYuxjyu0_8zmQGSJMvIL9pNQzyf1qOzfHPYNCI-J56bw4DPfKQJP-WpiLvALnPc6uDK8OLJYNXTJZNtYUALmI7yeflzi6rmzfqWoB3d0u-45tvKW9o72yJtO3ErIEB7c8cgkgQ4aG2Ev_SEbu1jUkbmqi2LGEQKrLk__TRxmyeQ3IKzv3wp_6HUGh50C1o4gPoYtu1qFj1Z5hVAkgDvJQxG4-dgZaI8ydBRexON66Q0kbYgxKrzkD539Sb1GfE"/>
+</div>
+</div>
+</header>
+<div class="flex pt-20 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-80px)] w-64 fixed left-0 top-20 border-r border-outline-variant dark:border-outline p-md bg-surface-container-low dark:bg-surface-container-lowest">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-headline-md text-[16px] font-bold text-on-surface">Alex Adventure</p>
+<p class="font-label-md text-[12px] text-on-surface-variant">Explorer Level 5</p>
+</div>
+</div>
+<nav class="flex-grow space-y-xs">
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm p-sm bg-primary-container text-on-primary-container rounded-lg font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">My Bookings</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-md text-label-md">Favorites</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant space-y-xs">
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow md:ml-64 p-md lg:p-xl">
+<div class="max-w-5xl mx-auto">
+<!-- Back Link -->
+<div class="mb-md">
+<a class="inline-flex items-center gap-xs text-primary font-label-md hover:underline" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+                        Back to My Bookings
+                    </a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Activity Details (Left Side) -->
+<div class="lg:col-span-8 space-y-lg">
+<section>
+<div class="flex justify-between items-start mb-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-xs">Alpine Ridge High-Velocity Trek</h1>
+<div class="flex flex-wrap items-center gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span class="font-label-md">Chamonix, French Alps</span>
+</div>
+<div class="px-sm py-1 bg-tertiary-container/20 text-tertiary rounded-full font-label-md">
+                                            Confirmed
+                                        </div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-on-surface-variant font-label-md">Order ID: #GG-88219</p>
+<p class="font-headline-md text-primary">$499.00</p>
+</div>
+</div>
+<div class="relative h-[400px] rounded-xl overflow-hidden shadow-lg group">
+<img alt="Activity Hero" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A majestic panorama of the French Alps under a clear, bright morning sky. Professional high-altitude landscape photography featuring jagged, snow-capped peaks and a winding mountain ridge path. The lighting is crisp and invigorating, with golden-hour highlights casting long, soft shadows. The overall mood is epic and adventurous, with a high-contrast corporate-modern aesthetic that emphasizes clarity and grandeur." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiYBzWdYsHfUWoTWMY2XrcmoIRIMZMwZe1Fd5Elgzvrt9twbcdaaSi_phx1Rc_iMEbf9kj2my5Q2e_f6vzpSV1WLG9aATvLAChEiOyLimR5VPEBhzTOjN6gTr_EQ_Yho33TOBMrHyzg6RaARtmGueA_FKIKhW6Zm0zfE3K8MvH3b12hNFT1jxm_SufN327ucnllfsR9HAo0WF2lKPU5yPBQI6lvAV-ihJw7qoDaFuorLl2vvMWxuTW2-8L_6SpllL3Fq59NLzV-TQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md flex gap-sm">
+<span class="px-sm py-1 glass-effect rounded-full text-on-surface font-label-md shadow-sm">Hiking</span>
+<span class="px-sm py-1 glass-effect rounded-full text-on-surface font-label-md shadow-sm">Expert</span>
+</div>
+</div>
+</section>
+<!-- Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="p-md bg-white border border-outline-variant rounded-xl shadow-sm">
+<div class="flex items-center gap-sm mb-sm text-primary">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<h3 class="font-headline-md text-[18px]">Date &amp; Time</h3>
+</div>
+<p class="text-on-surface font-label-md">Saturday, June 15, 2024</p>
+<p class="text-on-surface-variant">08:00 AM - 04:00 PM (8 Hours)</p>
+</div>
+<div class="p-md bg-white border border-outline-variant rounded-xl shadow-sm">
+<div class="flex items-center gap-sm mb-sm text-primary">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<h3 class="font-headline-md text-[18px]">Travelers</h3>
+</div>
+<p class="text-on-surface font-label-md">2 Adults</p>
+<p class="text-on-surface-variant">Private Session (Explorer Package)</p>
+</div>
+</div>
+<!-- Modification Actions -->
+<div class="flex flex-col sm:flex-row gap-md">
+<button class="flex-1 bg-primary text-white font-headline-md text-[16px] py-md rounded-xl shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center justify-center gap-sm" onclick="handleModify()">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+                                Modify Booking
+                            </button>
+<button class="flex-1 border-2 border-secondary text-secondary font-headline-md text-[16px] py-md rounded-xl hover:bg-secondary/5 transition-all duration-200 flex items-center justify-center gap-sm" onclick="handleCancel()">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+                                Cancel Booking
+                            </button>
+</div>
+</div>
+<!-- Cancellation Policy & Summary (Right Side) -->
+<div class="lg:col-span-4 space-y-md">
+<div class="p-md bg-surface-container-low rounded-xl border border-outline-variant sticky top-24">
+<h2 class="font-headline-md text-[20px] mb-md text-on-surface">Cancellation Policy</h2>
+<div class="space-y-md">
+<div class="relative pl-6 border-l-2 border-tertiary">
+<p class="font-label-md text-tertiary">Free Cancellation</p>
+<p class="text-sm text-on-surface-variant">Until June 1, 2024 (14 days before)</p>
+<p class="text-[12px] mt-xs text-on-surface-variant">Refund amount: 100%</p>
+</div>
+<div class="relative pl-6 border-l-2 border-primary-container">
+<p class="font-label-md text-primary-container">Partial Refund (50%)</p>
+<p class="text-sm text-on-surface-variant">Until June 8, 2024 (7 days before)</p>
+<p class="text-[12px] mt-xs text-on-surface-variant">Fee: $249.50</p>
+</div>
+<div class="relative pl-6 border-l-2 border-error">
+<p class="font-label-md text-error">No Refund</p>
+<p class="text-sm text-on-surface-variant">After June 8, 2024</p>
+<p class="text-[12px] mt-xs text-on-surface-variant">Charge: 100% of total</p>
+</div>
+</div>
+<div class="mt-lg p-sm bg-primary-fixed/30 rounded-lg">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="info">info</span>
+<div>
+<p class="text-[12px] font-bold text-on-primary-fixed-variant leading-tight">Modification Notice</p>
+<p class="text-[11px] text-on-primary-fixed-variant mt-1">Date changes depend on host availability. Fees may apply for price differences.</p>
+</div>
+</div>
+</div>
+<div class="mt-lg">
+<h3 class="font-label-md mb-base">Need Help?</h3>
+<button class="w-full text-secondary bg-white border border-secondary/20 py-sm rounded-lg hover:bg-secondary/5 transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+                                    Contact Support
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-xl px-md lg:px-xl flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-highest dark:bg-inverse-surface">
+<div class="flex flex-col gap-sm">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">GoGo</span>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">© 2024 GoGo Adventures. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Contact Us</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Sitemap</a>
+</div>
+</footer>
+<!-- Micro-interactions Script -->
+<script>
+        function handleCancel() {
+            const confirmed = confirm("Are you sure you want to cancel this booking? Please review the cancellation policy for potential fees.");
+            if (confirmed) {
+                alert("Cancellation process initiated. You will receive a confirmation email shortly.");
+            }
+        }
+
+        function handleModify() {
+            alert("Modification window opening. You can choose new dates or update group size.");
+        }
+
+        // Simple scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body></html>

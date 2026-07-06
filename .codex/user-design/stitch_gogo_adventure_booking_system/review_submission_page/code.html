@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review Your Adventure | GoGo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .star-active {
+            font-variation-settings: 'FILL' 1;
+            color: #ff6b35;
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#ab3500",
+                      "surface-variant": "#e1e3e4",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#004d63",
+                      "primary-fixed": "#ffdbd0",
+                      "on-primary-fixed-variant": "#832600",
+                      "on-primary-fixed": "#390c00",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#5f1900",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#001f29",
+                      "surface-container-high": "#e7e8e9",
+                      "secondary": "#27657c",
+                      "surface-bright": "#f8f9fa",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d9dadb",
+                      "error-container": "#ffdad6",
+                      "inverse-primary": "#ffb59d",
+                      "secondary-container": "#a8e2fd",
+                      "on-tertiary-fixed-variant": "#005046",
+                      "secondary-fixed-dim": "#95cfe9",
+                      "on-error-container": "#93000a",
+                      "outline": "#8d7168",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#28667d",
+                      "surface-tint": "#ab3500",
+                      "tertiary-container": "#34ab98",
+                      "on-tertiary-fixed": "#00201b",
+                      "tertiary-fixed": "#87f6e0",
+                      "secondary-fixed": "#bce9ff",
+                      "background": "#f8f9fa",
+                      "primary-fixed-dim": "#ffb59d",
+                      "on-surface-variant": "#594139",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#e1bfb5",
+                      "primary-container": "#ff6b35",
+                      "surface-container": "#edeeef",
+                      "surface": "#f8f9fa",
+                      "on-background": "#191c1d",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary-fixed-dim": "#6ad9c4",
+                      "on-surface": "#191c1d",
+                      "inverse-surface": "#2e3132",
+                      "on-tertiary-container": "#003931",
+                      "tertiary": "#006b5d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "48px",
+                      "base": "8px",
+                      "md": "24px",
+                      "xl": "80px",
+                      "container-max": "1280px",
+                      "sm": "12px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Montserrat"],
+                      "label-md": ["Inter"],
+                      "display-lg-mobile": ["Montserrat"],
+                      "headline-md": ["Montserrat"],
+                      "display-lg": ["Montserrat"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md lg:px-xl h-20 bg-surface shadow-md">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary">GoGo</span>
+<nav class="hidden md:flex items-center gap-md ml-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Discover</a>
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary" href="#">Experiences</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="hidden lg:block font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Host an Activity</button>
+<div class="h-10 w-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling young adult with warm, natural lighting. The person has a friendly expression and is set against a soft, out-of-focus modern office background. The overall aesthetic is clean, professional, and follows a minimalist light-mode design with subtle, warm skin tones and crisp detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa_xKCnmTceQbipZSHJU6cwEX56vvXYvOvDZDGC3D9vLdZTPAhhwBlUvYqW9LJx8CHsXINRE4n2VB6lM6Ky5JieGoSL1wvbSsKcZE9qHIcTKr22IamMbfFYWRGaq76GpT0pdi3SGYvLyJ1DMWmszmFKiKwiRTpQeXg0gw71OTwIuf35O4q3YN3g2QzCmjCNjW89o9eQgO8nwMxPf_XUWhqOiwALtJ0FXOtNk814xM048SE1Dei5h2_2FjsIK5O7MkyZV629MJ3iVk"/>
+</div>
+</div>
+</header>
+<main class="pt-20 min-h-screen">
+<div class="max-w-screen-xl mx-auto px-md lg:px-xl py-lg">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<!-- Left Content: Summary & Visuals -->
+<div class="lg:col-span-5 space-y-md">
+<div class="rounded-xl overflow-hidden shadow-md bg-surface-container-lowest">
+<div class="aspect-video relative">
+<img alt="Kayaking Adventure" class="w-full h-full object-cover" data-alt="A breathtaking POV shot of a person kayaking through crystal clear turquoise waters between towering limestone cliffs. The sunlight is bright and natural, casting soft shadows and highlighting the ripples in the water. The vibrant orange kayak provides a high-energy contrast to the serene deep blues and greens of the environment, capturing a premium and invigorated adventure mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaVtARFweIWeZLVZIFXzT13ZKwam_apwdYFyMdlKiHsevJS4tMZChpVLdOxKN5nT423nACDNtsc4RU58LlekGYp8KTK4uHSXy8MBtSLnYWnS1xJNcuuBGIYR7FJVSflYPl2mVAHloBKL9ltRO7EX1rYNUX6tTDkQPkRYa6enEICx_FDNbxiglbZJzMqJPiYbQsKJhjXevp4In3OpnPjDLSdM8w0GbPUKgHBOrz_JVMFHEhRmJ9rY4fX4LqKgcOiZ6RjDTtqE3Bc5I"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-white font-label-md text-label-md px-sm py-1 rounded-full shadow-lg">Completed</span>
+</div>
+</div>
+<div class="p-md">
+<h1 class="font-headline-lg text-headline-lg mb-xs">Crystal Canyon Kayaking</h1>
+<p class="text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                                Oct 12, 2024 • 10:00 AM
+                            </p>
+</div>
+</div>
+<div class="p-md bg-secondary-container/20 rounded-xl border border-secondary-container">
+<h3 class="font-headline-md text-headline-md text-secondary mb-base">Adventure Summary</h3>
+<ul class="space-y-base">
+<li class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">person</span>
+<span class="font-body-md">Guide: <strong>Marcus Thorne</strong></span>
+</li>
+<li class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">hiking</span>
+<span class="font-body-md">Difficulty: <strong>Intermediate</strong></span>
+</li>
+<li class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<span class="font-body-md">Location: <strong>Emerald Bay</strong></span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Right Content: Feedback Form -->
+<div class="lg:col-span-7">
+<section class="bg-white rounded-xl shadow-sm border border-outline-variant p-md lg:p-lg">
+<header class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg mb-xs">How was your trip?</h2>
+<p class="text-on-surface-variant font-body-md">Your feedback helps Marcus improve and helps other explorers find their next big adventure.</p>
+</header>
+<form class="space-y-lg" id="review-form">
+<!-- Rating Blocks -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Overall Experience</label>
+<div class="flex gap-xs" data-rating-group="experience">
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 1)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 2)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 3)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 4)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 5)" type="button">star</button>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Expert Guide</label>
+<div class="flex gap-xs" data-rating-group="guide">
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 1)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 2)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 3)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 4)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 5)" type="button">star</button>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Equipment Quality</label>
+<div class="flex gap-xs" data-rating-group="equipment">
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 1)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 2)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 3)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 4)" type="button">star</button>
+<button class="material-symbols-outlined text-surface-variant hover:text-primary-container text-4xl cursor-pointer transition-all active:scale-90" onclick="setRating(this, 5)" type="button">star</button>
+</div>
+</div>
+</div>
+<!-- Written Review -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant" for="review-text">Share your story</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-md focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-all placeholder:text-on-surface-variant/50" id="review-text" placeholder="Tell us about the highlights, the challenges, or the moments that took your breath away..." rows="5"></textarea>
+</div>
+<!-- Photo Upload -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Upload Adventure Photos</label>
+<div class="relative group cursor-pointer">
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center bg-surface hover:bg-surface-container-low transition-colors group-hover:border-primary-container">
+<span class="material-symbols-outlined text-5xl text-outline mb-base group-hover:text-primary transition-colors">add_a_photo</span>
+<p class="font-body-md text-on-surface-variant">Drag and drop or click to upload</p>
+<p class="text-xs text-on-surface-variant/70 mt-xs">PNG, JPG up to 10MB</p>
+</div>
+<input class="absolute inset-0 opacity-0 cursor-pointer" multiple="" type="file"/>
+</div>
+</div>
+<!-- Submit -->
+<div class="flex flex-col md:flex-row items-center gap-md pt-md">
+<button class="w-full md:w-auto bg-primary text-on-primary font-headline-md text-headline-md px-xl py-4 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 active:scale-95 transition-all" type="submit">Submit Review</button>
+<button class="w-full md:w-auto text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" type="button">Skip for now</button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-md lg:px-xl flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-highest">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-primary">GoGo</span>
+<p class="text-on-surface-variant font-body-md text-sm">© 2024 GoGo Adventures. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Sitemap</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Affiliates</a>
+</div>
+</footer>
+<script>
+        function setRating(starElement, value) {
+            const container = starElement.parentElement;
+            const stars = container.querySelectorAll('button');
+            
+            stars.forEach((star, index) => {
+                if (index < value) {
+                    star.classList.add('star-active');
+                    star.style.fontVariationSettings = "'FILL' 1";
+                } else {
+                    star.classList.remove('star-active');
+                    star.style.fontVariationSettings = "'FILL' 0";
+                }
+            });
+        }
+
+        // Intercept form submission for micro-interaction
+        document.getElementById('review-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = 'Sending...';
+            btn.classList.add('opacity-70');
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Review Submitted!';
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-tertiary');
+                
+                // Optional: Redirect or show success modal
+                alert('Thank you for your feedback! Your review has been submitted successfully.');
+            }, 1200);
+        });
+    </script>
+</body></html>
